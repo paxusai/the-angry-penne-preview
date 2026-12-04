@@ -1,8 +1,9 @@
-# The Angry Penne: website concept
+# The Angry Penne · concept website
 
-A concept website for The Angry Penne, a chef-run Italian restaurant at Victoria Plaza, 2nd Floor, Saipan.
+A sample website for The Angry Penne, a chef-run Italian restaurant at Victoria Plaza, 2nd Floor, Saipan, made by Pacific Nexus AI.
+**Concept preview, not the restaurant's official site.**
 
-**This is a concept preview, not the restaurant's official website.**
+Live preview: https://paxusai.github.io/the-angry-penne-preview/
 
 ## Run it
 
