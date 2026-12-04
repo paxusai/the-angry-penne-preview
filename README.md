@@ -17,6 +17,7 @@ npx serve .
 - `index.html`: page structure and copy
 - `assets/css/styles.css`: styles
 - `assets/js/data.js`: menu, prices, gallery and ratings. To change a dish or a price, edit this file.
+- `assets/js/opener.js`: the opening sequence. A penne fills with sauce as the page loads, the heat climbs from *dolce* (mild) to *piccante* (spicy) to *arrabbiata* (angry), and then the view dives through the penne into the homepage. It plays once per visit and is skipped for links to a section. Add `?intro` to the address to replay it.
 - `assets/js/app.js`: interactions (menu filters, search, carousel, lightbox, open/closed status)
 - `assets/img/`: photos
 

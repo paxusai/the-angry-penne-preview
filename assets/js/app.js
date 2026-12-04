@@ -572,7 +572,10 @@
     initRatings();
     initPalette();
     initHeader();
-    initReveal();
+    // Hold the hero's entrance until the opener dives into the page
+    if (document.documentElement.classList.contains("has-intro") && !window.__apIntroDone) {
+      document.addEventListener("ap:intro-done", initReveal, { once: true });
+    } else initReveal();
     initMotion();
     $$("[data-year]").forEach(function (y) { y.textContent = saipanNow().y; });
   }

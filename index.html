@@ -19,6 +19,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/fb-linguine-prawns.jpg">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    /* Opening sequence: plays once per visit, not for deep links (#menu etc.). Add ?intro to the URL to replay it. */
+    (function () {
+      var d = document.documentElement, seen;
+      try { seen = sessionStorage.getItem("ap-intro") === "1"; } catch (e) { return; }
+      if (/[?&]intro\b/.test(location.search) || (!seen && !location.hash)) {
+        d.classList.add("has-intro");
+        setTimeout(function () { // failsafe: never leave the page covered
+          if (!d.classList.contains("has-intro")) return;
+          d.classList.remove("has-intro");
+          if (!window.__apIntroDone) { window.__apIntroDone = true; document.dispatchEvent(new CustomEvent("ap:intro-done")); }
+        }, 9000);
+      }
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,6 +64,79 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span data-progress></span></div>
   <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===== Opening sequence: the sauce gets angry (assets/js/opener.js) ===== -->
+  <div class="opener" data-opener>
+    <div class="op-pbox" data-op-pbox></div>
+    <svg class="op-svg" data-op-svg aria-hidden="true" focusable="false" preserveAspectRatio="none">
+      <defs>
+        <radialGradient id="op-glow" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#c7341e" stop-opacity=".32"/><stop offset=".55" stop-color="#2a1d16" stop-opacity=".25"/><stop offset="1" stop-color="#120d0a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="op-sauceg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f06a43"/><stop offset=".5" stop-color="#c7341e"/><stop offset="1" stop-color="#7d1b10"/></linearGradient>
+        <linearGradient id="op-shadeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity=".2"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+        <radialGradient id="op-depth" cx=".62" cy=".5" r=".7"><stop offset="0" stop-color="#050302"/><stop offset=".7" stop-color="#140e0b"/><stop offset="1" stop-color="#2a1d16"/></radialGradient>
+        <!-- Penne body with its open end cut out (even-odd) -->
+        <clipPath id="op-body"><path clip-rule="evenodd" d="M-150,-58 L150,-58 A26,58 0 0 1 150,58 L-150,58 A26,58 0 0 1 -150,-58 Z M150,-47 A19,47 0 1 1 150,47 A19,47 0 1 1 150,-47 Z"/></clipPath>
+        <!-- During the dive, the open end becomes a window onto the site -->
+        <mask id="op-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+          <rect width="100%" height="100%" fill="#fff"/>
+          <g data-op-zoom><g data-op-place><g transform="skewX(-26)"><path data-op-hole display="none" fill="#000" d="M150,-47 A19,47 0 1 1 150,47 A19,47 0 1 1 150,-47 Z"/></g></g></g>
+        </mask>
+      </defs>
+      <g mask="url(#op-mask)">
+        <rect class="op-bg" width="100%" height="100%"/>
+        <rect class="op-glowrect" width="100%" height="100%" fill="url(#op-glow)"/>
+      </g>
+      <g data-op-zoom><g data-op-place><g class="op-shake">
+        <g class="op-steam">
+          <path pathLength="1" style="--sd:.05s" transform="translate(-62 -74)" d="M0,0 C-12,-16 12,-30 0,-46 C-12,-62 10,-74 0,-88"/>
+          <path pathLength="1" style="--sd:.25s" transform="translate(18 -78)" d="M0,0 C-12,-16 12,-30 0,-46 C-12,-62 10,-74 0,-88"/>
+          <path pathLength="1" style="--sd:.15s" transform="translate(98 -74)" d="M0,0 C-12,-16 12,-30 0,-46 C-12,-62 10,-74 0,-88"/>
+        </g>
+        <g transform="skewX(-26)">
+          <path class="op-body" fill-rule="evenodd" d="M-150,-58 L150,-58 A26,58 0 0 1 150,58 L-150,58 A26,58 0 0 1 -150,-58 Z M150,-47 A19,47 0 1 1 150,47 A19,47 0 1 1 150,-47 Z"/>
+          <g clip-path="url(#op-body)">
+            <path data-op-sauce fill="url(#op-sauceg)" d="M-640,-90 L0,-90 L0,90 L-640,90 Z" transform="translate(-205 0)"/>
+            <g class="op-specks" data-op-specks></g>
+            <rect x="-200" y="-60" width="400" height="120" fill="url(#op-shadeg)"/>
+            <path class="op-hl" d="M-168,-38 L118,-38"/>
+          </g>
+          <g class="op-ridges">
+            <path class="op-draw op-ridge" pathLength="1" style="--dl:.35s" d="M-158.9,-54.5 L141.1,-54.5"/>
+            <path class="op-draw op-ridge" pathLength="1" style="--dl:.4s" d="M-166.7,-44.4 L133.3,-44.4"/>
+            <path class="op-draw op-ridge" pathLength="1" style="--dl:.45s" d="M-172.5,-29 L127.5,-29"/>
+            <path class="op-draw op-ridge" pathLength="1" style="--dl:.5s" d="M-175.6,-10.1 L124.4,-10.1"/>
+            <path class="op-draw op-ridge" pathLength="1" style="--dl:.55s" d="M-175.6,10.1 L124.4,10.1"/>
+            <path class="op-draw op-ridge" pathLength="1" style="--dl:.6s" d="M-172.5,29 L127.5,29"/>
+            <path class="op-draw op-ridge" pathLength="1" style="--dl:.65s" d="M-166.7,44.4 L133.3,44.4"/>
+            <path class="op-draw op-ridge" pathLength="1" style="--dl:.7s" d="M-158.9,54.5 L141.1,54.5"/>
+          </g>
+          <path class="op-rim" fill-rule="evenodd" d="M150,-58 A26,58 0 1 1 150,58 A26,58 0 1 1 150,-58 Z M150,-47 A19,47 0 1 1 150,47 A19,47 0 1 1 150,-47 Z"/>
+          <path class="op-mouth" data-op-mouth fill="url(#op-depth)" d="M150,-47 A19,47 0 1 1 150,47 A19,47 0 1 1 150,-47 Z"/>
+          <path class="op-draw" pathLength="1" style="--dl:.1s" d="M-150,-58 L150,-58 M150,58 L-150,58 A26,58 0 0 1 -150,-58"/>
+          <path class="op-draw" data-op-rimline pathLength="1" style="--dl:.3s" d="M150,-58 A26,58 0 1 1 150,58 A26,58 0 1 1 150,-58 Z"/>
+          <path class="op-draw op-ridge" pathLength="1" style="--dl:.55s" d="M150,-47 A19,47 0 1 1 150,47 A19,47 0 1 1 150,-47 Z"/>
+        </g>
+      </g></g></g>
+    </svg>
+    <div class="op-embers" data-op-embers aria-hidden="true"></div>
+    <div class="op-burst" data-op-burst aria-hidden="true"></div>
+
+    <div class="op-copy" data-op-copy aria-hidden="true">
+      <div class="op-ladder"><span class="op-track"><span>dolce</span><span>piccante</span><span class="op-hot">arrabbiata</span></span></div>
+      <div class="op-gloss"><span class="op-track"><span>mild</span><span>spicy</span><span>angry</span></span></div>
+      <p class="op-tag">Penne all’arrabbiata: Italian for “angry penne.”</p>
+    </div>
+
+    <div class="container header-inner op-top" aria-hidden="true">
+      <span class="brand">
+        <span class="brand-lockup"><svg class="brand-mark"><use href="#mark"/></svg><span class="brand-script">The Angry Penne</span></span>
+        <span class="brand-sub">Italian · Saipan</span>
+      </span>
+    </div>
+    <p class="op-foot" aria-hidden="true">Chef-run Italian · Victoria Plaza, 2nd Floor · Saipan</p>
+    <button class="btn btn-glass btn-sm op-skip" type="button" data-op-skip>Skip intro <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </div>
+  <script src="assets/js/opener.js"></script>
 
   <!-- Icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">

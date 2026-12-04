@@ -529,3 +529,95 @@ dialog::backdrop { background: rgba(12, 9, 7, .72); backdrop-filter: blur(6px); 
   .grain { animation: none; }
   .hero-slide img { transform: none; }
 }
+
+/* =====================================================================
+   Opening sequence · "the sauce gets angry"
+   A line-drawn penne fills with sauce as the page loads (dolce → piccante →
+   arrabbiata), fumes, then the view dives through its open end into the site.
+   Markup in index.html, timing in assets/js/opener.js.
+   ===================================================================== */
+.opener { display: none; }
+html.has-intro { overflow: hidden; }
+html.has-intro .opener { display: block; position: fixed; inset: 0; z-index: 140; overflow: hidden; color: var(--cream); }
+.opener.is-skipped { opacity: 0; transition: opacity .45s ease; }
+.op-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.op-bg { fill: var(--char); }
+.op-glowrect { opacity: .5; transition: opacity 1.2s ease; }
+.opener.is-angry .op-glowrect { opacity: 1; }
+.op-pbox { position: absolute; left: 10%; right: 10%; top: 12%; bottom: 46%; pointer-events: none; }
+
+/* Line art draws itself (pathLength = 1) */
+.op-draw { fill: none; stroke: var(--cream); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.op-ridge { stroke-width: 1.5; stroke: rgba(243, 234, 219, .5); }
+.opener.is-on .op-draw { animation: op-draw .95s var(--ease-out) var(--dl, .1s) forwards; }
+@keyframes op-draw { to { stroke-dashoffset: 0; } }
+.op-body { fill: var(--wood); opacity: 0; transition: opacity .7s ease .45s; }
+.op-rim { fill: #efd08f; opacity: 0; transition: opacity .5s ease .75s; }
+.opener.is-on .op-body, .opener.is-on .op-rim { opacity: 1; }
+.op-specks, .op-hl { opacity: 0; transition: opacity .5s ease .1s; }
+.op-hl { fill: none; stroke: #fff; stroke-opacity: .32; stroke-width: 7; stroke-linecap: round; }
+.opener.is-angry .op-specks, .opener.is-angry .op-hl { opacity: 1; }
+
+/* Getting angry: a shudder and three wisps of steam */
+.op-shake { transform-box: fill-box; transform-origin: center; }
+.opener.is-angry .op-shake { animation: op-shake .55s linear; }
+@keyframes op-shake {
+  0%, 100% { transform: none; }
+  12% { transform: translate(-4px, 1px) rotate(-1.4deg); }
+  25% { transform: translate(4px, -1px) rotate(1.2deg); }
+  37% { transform: translate(-3px, -1px) rotate(-.9deg); }
+  50% { transform: translate(3px, 1px) rotate(.7deg); }
+  64% { transform: translate(-2px, 0) rotate(-.4deg); }
+  80% { transform: translate(1px, 0) rotate(.2deg); }
+}
+.op-steam path { fill: none; stroke: rgba(243, 234, 219, .6); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: .34 1; stroke-dashoffset: .34; opacity: 0; }
+.opener.is-angry .op-steam path { animation: op-steam 1.15s ease-out var(--sd, 0s) forwards; }
+@keyframes op-steam { 0% { opacity: 0; stroke-dashoffset: .34; } 25% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -.9; transform: translateY(-18px); } }
+
+/* Embers from the brick oven, and flakes thrown off the penne */
+.op-embers { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.op-embers i { position: absolute; bottom: -10px; width: var(--sz); height: var(--sz); border-radius: 50%; background: var(--c); box-shadow: 0 0 10px 1px var(--c); opacity: 0; animation: op-ember var(--du) linear var(--de) infinite; }
+@keyframes op-ember { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: .85; } 100% { opacity: 0; transform: translate(var(--dx), -60vh); } }
+.op-burst { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.op-burst i { position: absolute; left: -4px; top: -2px; height: 4px; border-radius: 2px; opacity: 0; }
+
+/* The heat ladder: dolce → piccante → arrabbiata */
+.op-copy { --step: -1; position: absolute; left: 0; right: 0; top: 57%; text-align: center; padding-inline: 20px; pointer-events: none; }
+.op-ladder, .op-gloss { overflow: hidden; }
+.op-ladder { height: 1.1em; font-family: var(--serif); font-style: italic; font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 100; font-size: clamp(58px, 10.5vw, 140px); line-height: 1.1; letter-spacing: -.025em; }
+.op-gloss { height: 1.8em; margin-top: 6px; font: 600 12px/1.8 var(--sans); letter-spacing: .34em; text-transform: uppercase; color: var(--oil); }
+.op-track { display: block; transition: transform .75s var(--ease-out); }
+.op-track > span { display: block; opacity: 0; transition: opacity .4s ease; }
+.op-track > span.is-cur { opacity: 1; transition-delay: .12s; }
+.op-ladder .op-track { transform: translateY(calc(var(--step) * -1.1em - 1.1em)); }
+.op-gloss .op-track { transform: translateY(calc(var(--step) * -1.8em - 1.8em)); }
+.op-ladder .op-track > span { height: 1.1em; }
+.op-gloss .op-track > span { height: 1.8em; }
+/* first slot is empty so step -1 shows nothing */
+.op-ladder .op-track::before, .op-gloss .op-track::before { content: ""; display: block; height: 1.1em; }
+.op-gloss .op-track::before { height: 1.8em; }
+.op-hot { padding-inline: .12em; background: linear-gradient(100deg, var(--oil) 0%, var(--chili) 38%, var(--tomato) 78%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.op-tag { margin: 16px auto 0; max-width: 46ch; font-family: var(--serif); font-style: italic; font-size: clamp(15px, 1.4vw, 18px); opacity: 0; transform: translateY(10px); transition: opacity .6s ease .15s, transform .7s var(--ease-out) .15s; }
+.opener.is-angry .op-tag { opacity: .85; transform: none; }
+
+/* Frame: brand where the header's will be, address at the foot, skip */
+.op-top { position: absolute; inset: 0 0 auto; height: var(--header-h); opacity: 0; transition: opacity .6s ease .2s; }
+.op-foot { position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; padding-inline: 20px; text-align: center; text-wrap: balance; font: 600 11px/1.5 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: rgba(243, 234, 219, .55); opacity: 0; transition: opacity .6s ease .35s; }
+.op-skip { position: absolute; top: 17px; right: max(24px, (100% - 1240px) / 2); opacity: 0; transition: opacity .5s ease .4s; }
+.opener.is-on .op-top, .opener.is-on .op-foot, .opener.is-on .op-skip { opacity: 1; }
+
+/* Leaving: copy lifts away just before the dive */
+.op-copy, .op-embers, .op-foot, .op-skip { transition-property: opacity, transform; }
+.opener.is-out .op-copy, .opener.is-out .op-embers, .opener.is-out .op-foot, .opener.is-out .op-skip, .opener.is-out .op-top { opacity: 0; transform: translateY(-16px); transition: opacity .4s ease, transform .6s var(--ease); }
+
+/* Reduced motion: a still frame, then a fade */
+.opener.is-static *, .opener.is-static *::before { animation: none !important; transition: none !important; }
+.opener.is-static .op-draw { stroke-dashoffset: 0; }
+
+@media (max-width: 767px) {
+  .op-pbox { left: 4%; right: 4%; top: 16%; bottom: 52%; }
+  .op-copy { top: 51%; }
+  .op-gloss { font-size: 11px; }
+  .op-foot { font-size: 10px; letter-spacing: .2em; bottom: calc(22px + env(safe-area-inset-bottom)); }
+  .op-skip { top: 17px; right: 24px; }
+}
