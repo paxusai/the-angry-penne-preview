@@ -208,7 +208,7 @@
   function closeModal() { if (modal.open && modal.close) modal.close(); else modal.removeAttribute("open"); }
   function quickView(it) {
     openModal('<div class="qv' + (it.img ? "" : " no-img") + '">' +
-      (it.img ? '<div class="qv-media"><img src="' + esc(it.img) + '" alt="' + esc((it.sample ? "Sample photo of a dish like the " : "") + it.name) + '">' +
+      (it.img ? '<div class="qv-media"><img src="' + esc(it.img) + '" alt="' + esc((it.sample ? "Sample photo of a dish like the " : "") + it.name) + '"' + (it.imgPos ? ' style="object-position:' + esc(it.imgPos) + '"' : "") + ">" +
         (it.sample ? '<p class="qv-sample">Sample photo · not The Angry Penne’s dish · <a href="' + esc(it.sample.url) + '" target="_blank" rel="noopener">' + esc(it.sample.by) + " / Pexels</a></p>" : "") +
         "</div>" : "") +
       '<div class="qv-body"><p class="label" style="color:var(--tomato)">' + esc(sectionName(it.section)) + "</p>" +
@@ -297,7 +297,7 @@
     }
     function dishHtml(it) {
       return '<article class="dish" id="dish-' + it.id + '" tabindex="0" role="button" aria-label="' + esc(it.name) + ', details" data-dish="' + it.id + '">' +
-        '<div class="dish-thumb' + (it.sample ? " is-sample" : "") + '">' + (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy">' : '<svg aria-hidden="true"><use href="#mark"/></svg>') + "</div>" +
+        '<div class="dish-thumb' + (it.sample ? " is-sample" : "") + '">' + (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy"' + (it.imgPos ? ' style="object-position:' + esc(it.imgPos) + (it.thumbZoom ? ";transform:scale(" + it.thumbZoom + ");transform-origin:" + esc(it.imgPos) : "") + '"' : "") + ">" : '<svg aria-hidden="true"><use href="#mark"/></svg>') + "</div>" +
         "<div><h4 class=\"dish-name\">" + esc(it.name) + tagsHtml(it) + "</h4>" +
         '<p class="dish-desc">' + esc(it.desc) + '</p><span class="dish-src">Source: ' + esc(it.source) +
         (it.sample ? " · Sample photo, not the restaurant's own" : "") + "</span></div>" +

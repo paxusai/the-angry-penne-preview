@@ -47,11 +47,13 @@ An older menu from 6 April 2022 (lower prices, plus a Vongole pizza) and an olde
 - **Menu photos from the restaurant (added 5 Dec 2026):**
   - `fb-pizza.jpg` is used for the **Di Joana**. The Facebook post (3 Apr 2022) is captioned "Mushroom pizza", and Di Joana is the only mushroom pizza on the menu. Confirm it's the same pizza.
   - `fb-pastrami-melt.jpg` comes from the restaurant's "Pastrami Melt!" post (28 Jun 2023). The Pastrami Melt's description now uses that post's wording.
-- **14 menu photos are sample photos, not the restaurant's food.** None of the restaurant's Facebook photos show these dishes, so `assets/img/stock-*.jpg` are free photos from Pexels of the same kind of dish. Each one is labelled "Sample" on the menu, and the dish's pop-up says "Sample photo · not The Angry Penne's dish" and credits the photographer. The Pexels License allows free commercial use without attribution, but stock food photos aren't the restaurant's dishes, so replace them with the restaurant's own photos before launch. The list and source links are in `samplePhotos` in `assets/js/data.js`.
+- **20 menu photos are sample photos, not the restaurant's food.** None of the restaurant's Facebook photos show these dishes, so `assets/img/stock-*.jpg` are free photos from Pexels of the same kind of dish. Each one is labelled "Sample" on the menu, and the dish's pop-up says "Sample photo · not The Angry Penne's dish" and credits the photographer. The Pexels License allows free commercial use without attribution, but stock food photos aren't the restaurant's dishes, so replace them with the restaurant's own photos before launch. The list and source links are in `samplePhotos` in `assets/js/data.js`.
   - Pasta: Penne Arrabbiata, Bucatini Carbonara
   - Pizza: Margherita, Pepperoni, Chicken Pesto Ranch, and the meat and veggie toppings
   - Appetizers: Rosemary Garlic Bread, Fusilli Mac n' Cheese
   - Lunch: Fettuccine Chicken Alfredo, Linguine Seafood Pesto, Chicken Parmesan, Chicken Caesar, Tuscan Shrimp
+  - Beverages and Ask about (added 5 Dec 2026): Iced Tea, Soda, Beer, House white wines, Tiramisu, Signature hot sauce. The beer and soda photos show no brand labels, because the menu lists named brands. The hot sauce photo is a red chili sauce, not the house sauce.
+  - **House red wines** uses `fb-wine-toast.jpg`, the restaurant's own photo of red wine at its tables. The post doesn't say which wine it is.
   - Closest available, not exact: the Chicken Parmesan photo is a plated chicken parmesan, but the menu lists a sandwich. The mac and cheese photo uses macaroni, not fusilli. The Chicken Pesto Ranch photo is a pesto-and-mozzarella pizza.
 - `fb-dining-room.jpg` shows a staff member setting tables (face partly visible). Check that they're happy to appear.
 - I didn't use the team photos from the page, because they show identifiable staff.

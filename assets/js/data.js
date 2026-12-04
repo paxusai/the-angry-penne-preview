@@ -140,7 +140,8 @@ window.AP = {
     { id: "house-white", name: "House white wines", section: "drinks", price: "5/6", tags: [],
       desc: "Pinot grigio, moscato, sauvignon blanc.", img: null, source: "House dinner menu, Facebook, Jun 2022" },
     { id: "house-red", name: "House red wines", section: "drinks", price: 5, tags: [],
-      desc: "Cabernet sauvignon, merlot.", img: null, source: "House dinner menu, Facebook, Jun 2022" },
+      // Photo: red wine at the restaurant's own tables (its Facebook page); which wine is poured isn't stated
+      desc: "Cabernet sauvignon, merlot.", img: "assets/img/fb-wine-toast.jpg", imgPos: "48% 12%", thumbZoom: 1.9, source: "House dinner menu, Facebook, Jun 2022" },
 
     /* ---- Ask about · mentioned by guests, not on the posted menus ---- */
     { id: "tiramisu", name: "Tiramisu", section: "extras", tags: ["pre-order"],
@@ -168,7 +169,14 @@ window.AP = {
     "linguine-seafood-pesto":     { img: "assets/img/stock-linguine-seafood-pesto.jpg", by: "thea a", url: "https://www.pexels.com/photo/shrimp-pasta-dish-with-pesto-sauce-5604811/" },
     "chicken-parmesan":           { img: "assets/img/stock-chicken-parmesan.jpg", by: "Nadin Sh", url: "https://www.pexels.com/photo/meat-on-plate-19062756/" },
     "chicken-caesar":             { img: "assets/img/stock-chicken-caesar.jpg", by: "Anthony Rahayel", url: "https://www.pexels.com/photo/close-up-of-gourmet-chicken-sandwich-on-wooden-plate-30350298/" },
-    "tuscan-shrimp":              { img: "assets/img/stock-tuscan-shrimp.jpg", by: "Nadin Sh", url: "https://www.pexels.com/photo/colorful-vegetable-and-shrimp-sandwich-on-plate-39528131/" }
+    "tuscan-shrimp":              { img: "assets/img/stock-tuscan-shrimp.jpg", by: "Nadin Sh", url: "https://www.pexels.com/photo/colorful-vegetable-and-shrimp-sandwich-on-plate-39528131/" },
+    // Beverages and "Ask about" (brand-free photos: the beers and sodas listed are named brands)
+    "iced-tea":                   { img: "assets/img/stock-iced-tea.jpg", by: "Shameel mukkath", url: "https://www.pexels.com/photo/cold-drink-with-lemon-slices-11009226/" },
+    "soda":                       { img: "assets/img/stock-soda.jpg", by: "Ron Lach", url: "https://www.pexels.com/photo/a-glass-of-iced-cola-8879617/" },
+    "beer":                       { img: "assets/img/stock-beer.jpg", by: "Olia Nayda", url: "https://www.pexels.com/photo/close-up-photo-of-beer-in-a-drinking-glass-10818336/" },
+    "house-white":                { img: "assets/img/stock-house-white.jpg", by: "Amine Kübranur Çakıroğlu", url: "https://www.pexels.com/photo/elegant-glass-of-white-wine-on-minimalist-table-38560705/" },
+    "tiramisu":                   { img: "assets/img/stock-tiramisu.jpg", by: "Valeria Boltneva", url: "https://www.pexels.com/photo/a-piece-of-tiramisu-on-a-plate-27305272/" },
+    "hot-sauce":                  { img: "assets/img/stock-hot-sauce.jpg", by: "Wahyu Prabowo", url: "https://www.pexels.com/photo/indonesian-sambal-with-lime-on-wooden-table-37079579/" }
   },
 
   /* Carousel: dishes guests talk about, all with the restaurant's own photos */
