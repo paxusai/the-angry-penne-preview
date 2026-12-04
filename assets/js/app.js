@@ -9,6 +9,12 @@
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var DAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+  // Dishes without the restaurant's own photo get a sample photo, always labelled as one
+  AP.items.forEach(function (it) {
+    var sp = AP.samplePhotos && AP.samplePhotos[it.id];
+    if (!it.img && sp) { it.img = sp.img; it.sample = sp; }
+  });
+
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function pad(n) { return String(n).padStart(2, "0"); }
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, ""); }
@@ -202,7 +208,9 @@
   function closeModal() { if (modal.open && modal.close) modal.close(); else modal.removeAttribute("open"); }
   function quickView(it) {
     openModal('<div class="qv' + (it.img ? "" : " no-img") + '">' +
-      (it.img ? '<div class="qv-media"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '"></div>' : "") +
+      (it.img ? '<div class="qv-media"><img src="' + esc(it.img) + '" alt="' + esc((it.sample ? "Sample photo of a dish like the " : "") + it.name) + '">' +
+        (it.sample ? '<p class="qv-sample">Sample photo · not The Angry Penne’s dish · <a href="' + esc(it.sample.url) + '" target="_blank" rel="noopener">' + esc(it.sample.by) + " / Pexels</a></p>" : "") +
+        "</div>" : "") +
       '<div class="qv-body"><p class="label" style="color:var(--tomato)">' + esc(sectionName(it.section)) + "</p>" +
       '<h2 id="modal-title">' + esc(it.name) + "</h2>" +
       (it.tags && it.tags.length ? '<div class="qv-tags">' + tagsHtml(it) + "</div>" : "") +
@@ -289,9 +297,10 @@
     }
     function dishHtml(it) {
       return '<article class="dish" id="dish-' + it.id + '" tabindex="0" role="button" aria-label="' + esc(it.name) + ', details" data-dish="' + it.id + '">' +
-        '<div class="dish-thumb">' + (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy">' : '<svg aria-hidden="true"><use href="#mark"/></svg>') + "</div>" +
+        '<div class="dish-thumb' + (it.sample ? " is-sample" : "") + '">' + (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy">' : '<svg aria-hidden="true"><use href="#mark"/></svg>') + "</div>" +
         "<div><h4 class=\"dish-name\">" + esc(it.name) + tagsHtml(it) + "</h4>" +
-        '<p class="dish-desc">' + esc(it.desc) + '</p><span class="dish-src">Source: ' + esc(it.source) + "</span></div>" +
+        '<p class="dish-desc">' + esc(it.desc) + '</p><span class="dish-src">Source: ' + esc(it.source) +
+        (it.sample ? " · Sample photo, not the restaurant's own" : "") + "</span></div>" +
         '<span class="dish-price' + (it.price == null ? " is-ask" : "") + '">' + priceLabel(it) + '</span></article>';
     }
     function render() {

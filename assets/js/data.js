@@ -88,7 +88,8 @@ window.AP = {
       img: null, source: "House dinner menu, Facebook, Jun 2022" },
     { id: "di-joana", name: "Di Joana", section: "pizza", price: 16, tags: [],
       desc: "Fresh mushrooms, confit tomatoes, basil, white sauce.",
-      img: null, source: "House dinner menu, Facebook, Jun 2022" },
+      // Photo: the restaurant's own "Mushroom pizza" post (Facebook, 3 Apr 2022); Di Joana is the menu's mushroom pizza
+      img: "assets/img/fb-pizza.jpg", source: "House dinner menu, Facebook, Jun 2022" },
     { id: "chicken-pesto-ranch", name: "Chicken Pesto Ranch", section: "pizza", price: 16, tags: [],
       desc: "Roasted chicken, mozzarella, basil pesto, house-made ranch dressing.",
       img: null, source: "House dinner menu, Facebook, Jun 2022" },
@@ -121,7 +122,9 @@ window.AP = {
     { id: "chicken-parmesan", name: "Chicken Parmesan", section: "lunch", price: 16, tags: [],
       desc: "Sandwich, on the lunch menu.", img: null, source: "Lunch menu (Il Pranzo), Facebook, Apr 2024" },
     { id: "pastrami-melt", name: "Pastrami Melt", section: "lunch", price: 18, tags: [],
-      desc: "Sandwich, on the lunch menu.", img: null, source: "Lunch menu (Il Pranzo), Facebook, Apr 2024" },
+      // Description and photo from the restaurant's own Pastrami Melt post (Facebook, 28 Jun 2023)
+      desc: "Pastrami brined and smoked in-house, Swiss cheese, pickles, red onion, mustard and dill on sourdough.",
+      img: "assets/img/fb-pastrami-melt.jpg", source: "Lunch menu (Il Pranzo), Facebook, Apr 2024; dish post, Jun 2023" },
     { id: "chicken-caesar", name: "Chicken Caesar", section: "lunch", price: 15, tags: [],
       desc: "Sandwich, on the lunch menu. A Tripadvisor reviewer's lunch pick.", img: null, source: "Lunch menu (Il Pranzo), Facebook, Apr 2024" },
     { id: "tuscan-shrimp", name: "Tuscan Shrimp", section: "lunch", price: 18, tags: ["seafood"],
@@ -147,6 +150,26 @@ window.AP = {
       desc: "The house hot sauce. Ask for it at the table.",
       img: null, source: "Wanderlog" }
   ],
+
+  /* Sample photos for dishes the restaurant hasn't photographed (none on its Facebook page).
+     Free Pexels photos of the same kind of dish, NOT The Angry Penne's food: the menu labels each one
+     "Sample photo" and credits the photographer. Replace with the restaurant's own photos when available. */
+  samplePhotos: {
+    "penne-arrabbiata":           { img: "assets/img/stock-penne-arrabbiata.jpg", by: "mehmetakifarts", url: "https://www.pexels.com/photo/delicious-penne-arrabiata-with-fresh-herbs-36841078/" },
+    "bucatini-carbonara":         { img: "assets/img/stock-bucatini-carbonara.jpg", by: "Nadin Sh", url: "https://www.pexels.com/photo/plate-of-pasta-with-egg-20352389/" },
+    "margherita":                 { img: "assets/img/stock-margherita.jpg", by: "Nadin Sh", url: "https://www.pexels.com/photo/close-up-of-pizza-18437686/" },
+    "pepperoni":                  { img: "assets/img/stock-pepperoni.jpg", by: "Roberto Montoya", url: "https://www.pexels.com/photo/delicious-pepperoni-pizza-on-marble-surface-29829308/" },
+    "chicken-pesto-ranch":        { img: "assets/img/stock-chicken-pesto-ranch.jpg", by: "Cup of Couple", url: "https://www.pexels.com/photo/pizza-on-the-plate-8471735/" },
+    "topping-meat":               { img: "assets/img/stock-topping-meat.jpg", by: "David Disponett", url: "https://www.pexels.com/photo/pizza-on-a-stainless-plate-10893995/" },
+    "topping-veg":                { img: "assets/img/stock-topping-veg.jpg", by: "Shameel mukkath", url: "https://www.pexels.com/photo/pizza-with-green-and-red-bell-pepper-on-top-5175513/" },
+    "rosemary-garlic-bread":      { img: "assets/img/stock-rosemary-garlic-bread.jpg", by: "Natalia Olivera", url: "https://www.pexels.com/photo/freshly-baked-rosemary-focaccia-bread-close-up-30666811/" },
+    "fusilli-mac":                { img: "assets/img/stock-fusilli-mac.jpg", by: "Valeria Boltneva", url: "https://www.pexels.com/photo/delicious-creamy-mac-and-cheese-in-a-bowl-32083398/" },
+    "fettuccine-chicken-alfredo": { img: "assets/img/stock-fettuccine-chicken-alfredo.jpg", by: "Kemal Can", url: "https://www.pexels.com/photo/delicious-creamy-fettuccine-alfredo-pasta-dish-37336687/" },
+    "linguine-seafood-pesto":     { img: "assets/img/stock-linguine-seafood-pesto.jpg", by: "thea a", url: "https://www.pexels.com/photo/shrimp-pasta-dish-with-pesto-sauce-5604811/" },
+    "chicken-parmesan":           { img: "assets/img/stock-chicken-parmesan.jpg", by: "Nadin Sh", url: "https://www.pexels.com/photo/meat-on-plate-19062756/" },
+    "chicken-caesar":             { img: "assets/img/stock-chicken-caesar.jpg", by: "Anthony Rahayel", url: "https://www.pexels.com/photo/close-up-of-gourmet-chicken-sandwich-on-wooden-plate-30350298/" },
+    "tuscan-shrimp":              { img: "assets/img/stock-tuscan-shrimp.jpg", by: "Nadin Sh", url: "https://www.pexels.com/photo/colorful-vegetable-and-shrimp-sandwich-on-plate-39528131/" }
+  },
 
   /* Carousel: dishes guests talk about, all with the restaurant's own photos */
   favorites: ["linguine-of-prawns", "mushroom-tagliatelle", "lasagna-al-ragu", "spaghetti-meatballs", "calzone", "caesar-salad"],
